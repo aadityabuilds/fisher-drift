@@ -1,0 +1,90 @@
+{
+  "student_model": "Qwen/Qwen3-1.7B",
+  "teacher_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "enable_thinking": false,
+  "training": {
+    "updates": 20,
+    "batch_size": 512,
+    "optimizer": "AdamW",
+    "betas": [0.9, 0.999],
+    "eps": 1e-8,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "dtype": "bfloat16",
+    "master_weights": "float32"
+  },
+  "fisher": {
+    "n_samples_build": 800,
+    "n_samples_eval": 256,
+    "uf_build_offset": 2048,
+    "max_prompt_tokens": 2048,
+    "max_response_tokens": 1024
+  },
+  "masks": {
+    "trainable_fraction": 0.01,
+    "candidate_fraction": 0.10,
+    "eps_rel": 1e-3,
+    "band_targets": {
+      "low_band": 0.134,
+      "high_band": 0.31
+    }
+  },
+  "table1_five_mask": {
+    "masks": ["protect", "low_band", "high_band", "layout", "anti"],
+    "lr": 2.7e-5,
+    "seeds": [0, 1, 2]
+  },
+  "table2_methods": {
+    "kl_replay": {
+      "method": "replay",
+      "lr": 5.0e-6,
+      "replay_weight": 20.0,
+      "replay_per_update": 40,
+      "seeds": [0, 1, 2]
+    },
+    "protect": {
+      "method": "masked_sft",
+      "mask": "protect",
+      "lr": 2.7e-5,
+      "seeds": [0, 1, 2]
+    },
+    "data_free_random": {
+      "method": "masked_sft",
+      "mask": "data_free_random",
+      "lr": 2.5e-5,
+      "seeds": [0, 1, 2]
+    },
+    "full_sft": {
+      "method": "full_sft",
+      "lr": 8.0e-7,
+      "sweep_lrs": [4.0e-7, 6.0e-7, 8.0e-7, 9.5e-7, 1.2e-6, 1.8e-6, 2.5e-6],
+      "seeds": [0, 1, 2]
+    },
+    "same_pool_random": {
+      "method": "masked_sft",
+      "mask": "same_pool_random",
+      "lr": 2.27e-5,
+      "seeds": [0, 1, 2]
+    },
+    "lora_r64": {
+      "method": "lora",
+      "lora_rank": 64,
+      "lora_alpha": 64,
+      "lr": 7.8e-5,
+      "seeds": [0, 1, 2]
+    }
+  },
+  "eval": {
+    "harp_split_size": 512,
+    "harp_max_tokens": 16384,
+    "harp_temperature": 1.0,
+    "mmlu_chat_languages": ["EN", "ES-LA", "ZH-CN", "AR-XY"],
+    "mmlu_chat_n_questions": 12986,
+    "mmlu_harness_n_questions": 14042,
+    "bfcl_n_items": 400,
+    "bfcl_max_tokens": 256,
+    "mmlu_pro_per_category": 100,
+    "safety_max_tokens": 1024,
+    "bootstrap_resamples": 2000
+  }
+}
